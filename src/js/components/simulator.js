@@ -42,9 +42,50 @@ export function setupBudgetSimulator(villages, onUpdateCallback) {
           <span style="font-weight: 800; color: #2A6B50; font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.04em;">10-Year Economic Benefit</span>
           <span style="font-family: var(--font-display); font-size: 1.6rem; color: #2A6B50; letter-spacing: 0.03em;">₹ ${res.totalBenefitLakhs} Lakhs</span>
         </div>
-        <div style="font-size: 0.8rem; color: var(--text-2);">
+        <div style="font-size: 0.8rem; color: var(--text-2); margin-bottom: 1rem;">
           🚀 <strong>+${res.benefitImprovementPct}% higher economic yield</strong> vs traditional population-only allocation
         </div>
+
+        <!-- Benefit breakdown by component -->
+        ${(() => {
+          // Sum each component across all selected villages
+          const agri     = res.selectedVillages.reduce((s, v) => s + (v.metrics.annualAgriSavedLakhs         || 0), 0);
+          const urban    = res.selectedVillages.reduce((s, v) => s + (v.metrics.annualUrbanJobCommuteLakhs   || 0), 0);
+          const health   = res.selectedVillages.reduce((s, v) => s + (v.metrics.annualHealthcareValueLakhs   || 0), 0);
+          const transit  = res.selectedVillages.reduce((s, v) => s + (v.metrics.publicTransportAnnualValueLakhs || 0), 0);
+          const social   = res.selectedVillages.reduce((s, v) => s + (v.metrics.socialValueAnnualLakhs       || 0), 0);
+          const annualTotal = agri + urban + health + transit + social;
+          const tenYr    = annualTotal * 10;
+
+          const components = [
+            { label: '🌾 Crop Spoilage Prevented',   value: agri,    color: '#C08000' },
+            { label: '🏥 Healthcare Access Value',    value: health,  color: '#E8533A' },
+            { label: '🏙️ Urban Job Commute Value',    value: urban,   color: '#1A6B9A' },
+            { label: '🚌 Public Transport Gains',     value: transit, color: '#2A6B50' },
+            { label: '🤝 Social Access Value',        value: social,  color: '#7A5080' },
+          ];
+
+          const bars = components.map(c => {
+            const pct = annualTotal > 0 ? Math.round((c.value / annualTotal) * 100) : 0;
+            const barW = Math.max(2, pct);
+            return `
+              <div style="margin-bottom: 0.45rem;">
+                <div style="display: flex; justify-content: space-between; font-size: 0.72rem; margin-bottom: 0.18rem;">
+                  <span style="color: var(--ink); font-weight: 600;">${c.label}</span>
+                  <span style="font-family: var(--font-mono); color: ${c.color}; font-weight: 700;">₹${(c.value * 10).toFixed(1)}L <span style="color: var(--text-2); font-weight: 400;">(${pct}%)</span></span>
+                </div>
+                <div style="height: 6px; background: #D4EFE2; border-radius: 0;">
+                  <div style="height: 6px; width: ${barW}%; background: ${c.color}; border-radius: 0; transition: width 0.4s ease;"></div>
+                </div>
+              </div>`;
+          }).join('');
+
+          return `
+            <div style="border-top: 1px solid #B8DFD0; padding-top: 0.85rem; margin-top: 0.25rem;">
+              <div style="font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: #2A6B50; margin-bottom: 0.65rem;">Benefit Breakdown (10-Year Total)</div>
+              ${bars}
+            </div>`;
+        })()}
       </div>
 
       <h4 style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; color: var(--text-2);">Funded Priority Road List:</h4>
