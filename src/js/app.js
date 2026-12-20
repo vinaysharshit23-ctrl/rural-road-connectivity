@@ -42,6 +42,7 @@ function initApp() {
   });
 
   setupModalControls();
+  setupMethodologyModal();
   initBentoAnimation();
 }
 
@@ -390,4 +391,36 @@ function renderMapSidebar(v) {
   if (btnInspect) {
     btnInspect.onclick = () => openVillageModal(v);
   }
+}
+
+/* ── Methodology & Assumptions Modal ───────────────────── */
+function setupMethodologyModal() {
+  const overlay = document.getElementById('methodologyModalOverlay');
+  const openBtn = document.getElementById('methodologyBtn');
+  const closeBtn = document.getElementById('methodologyCloseBtn');
+
+  if (!overlay || !openBtn || !closeBtn) return;
+
+  const open = () => {
+    overlay.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+  };
+
+  const close = () => {
+    overlay.style.display = 'none';
+    document.body.style.overflow = '';
+  };
+
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+
+  // Close on backdrop click
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) close();
+  });
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.style.display === 'flex') close();
+  });
 }
