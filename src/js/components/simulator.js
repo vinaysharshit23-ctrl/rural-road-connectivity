@@ -102,6 +102,34 @@ export function setupBudgetSimulator(villages, onUpdateCallback) {
           </div>
         `).join('')}
       </div>
+
+      ${(() => {
+        const remaining = res.remainingBudgetLakhs;
+        // Find cheapest village NOT selected
+        const selectedIds = new Set(res.selectedVillages.map(v => v.id));
+        const unfunded = villages
+          .filter(v => !selectedIds.has(v.id))
+          .sort((a, b) => a.estCostLakhs - b.estCostLakhs);
+        const cheapestUnfunded = unfunded[0];
+        const canAffordMore = cheapestUnfunded && remaining >= cheapestUnfunded.estCostLakhs;
+
+        return `
+          <div style="margin-top: 1rem; padding: 0.75rem 1rem; background: ${canAffordMore ? '#FDF3DC' : '#F5F2EC'}; border: 2px solid ${canAffordMore ? '#C08000' : 'var(--border-soft)'}; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+            <div style="font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: ${canAffordMore ? '#7A5000' : 'var(--text-2)'};">
+              ${canAffordMore ? '⚠ Remaining Budget' : '💰 Remaining Budget'}
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+              <span style="font-family: var(--font-mono); font-size: 1rem; font-weight: 800; color: ${canAffordMore ? '#C08000' : 'var(--ink)'};">₹${remaining.toFixed(1)}L</span>
+              <span style="font-size: 0.72rem; color: var(--text-2);">
+                ${canAffordMore
+                  ? `Could still fund <strong style="color:#C08000">${cheapestUnfunded.name}</strong> (₹${cheapestUnfunded.estCostLakhs}L)`
+                  : cheapestUnfunded
+                    ? `Not enough for next village — <strong>${cheapestUnfunded.name}</strong> needs ₹${cheapestUnfunded.estCostLakhs}L`
+                    : `All villages funded`}
+              </span>
+            </div>
+          </div>`;
+      })()}
     `;
   }
 
