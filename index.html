@@ -27,18 +27,16 @@
       </div>
     </div>
 
-    <!-- Synthetic data badge + methodology trigger -->
-    <div style="display:flex;align-items:center;gap:.5rem;flex-shrink:0;">
-      <span id="syntheticBadge" style="display:inline-flex;align-items:center;gap:.35rem;background:#FDF3DC;border:2px solid #C08000;color:#7A5000;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:.28rem .6rem;white-space:nowrap;cursor:default;" title="All village data in this platform is a synthetic Phase 1 dataset — not sourced from live government databases.">
+    <!-- Nav tabs + actions (badge & methodology button live here to keep header 2-child flex) -->
+    <div style="display:flex;align-items:center;gap:.5rem">
+      <!-- Synthetic data badge + methodology trigger -->
+      <span id="syntheticBadge" style="display:inline-flex;align-items:center;gap:.35rem;background:#FDF3DC;border:2px solid #C08000;color:#7A5000;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:.28rem .6rem;white-space:nowrap;cursor:default;flex-shrink:0;" title="All village data in this platform is a synthetic Phase 1 dataset — not sourced from live government databases.">
         ⚠ Synthetic Dataset
       </span>
-      <button id="methodologyBtn" style="background:transparent;border:2px solid var(--border);color:var(--ink);font-family:var(--font-main);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:.28rem .65rem;cursor:pointer;white-space:nowrap;" title="View formula weights, data sources and methodology assumptions">
+      <button id="methodologyBtn" style="background:transparent;border:2px solid var(--border);color:var(--ink);font-family:var(--font-main);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:.28rem .65rem;cursor:pointer;white-space:nowrap;flex-shrink:0;" title="View formula weights, data sources and methodology assumptions">
         Methodology ↗
       </button>
-    </div>
 
-    <!-- Nav tabs + actions -->
-    <div style="display:flex;align-items:center;gap:.5rem">
       <nav class="nav-tabs">
         <button class="nav-tab active" data-tab="tab-home"        id="navHomeBtn">Overview</button>
         <button class="nav-tab"        data-tab="tab-ranking"     id="navRankingBtn">Priority Leaderboard</button>
