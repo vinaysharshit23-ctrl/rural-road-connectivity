@@ -29,14 +29,6 @@
 
     <!-- Nav tabs + actions (badge & methodology button live here to keep header 2-child flex) -->
     <div style="display:flex;align-items:center;gap:.5rem">
-      <!-- Synthetic data badge + methodology trigger -->
-      <span id="syntheticBadge" style="display:inline-flex;align-items:center;gap:.35rem;background:#FDF3DC;border:2px solid #C08000;color:#7A5000;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:.28rem .6rem;white-space:nowrap;cursor:default;flex-shrink:0;" title="All village data in this platform is a synthetic Phase 1 dataset — not sourced from live government databases.">
-        ⚠ Synthetic Dataset
-      </span>
-      <button id="methodologyBtn" style="background:transparent;border:2px solid var(--border);color:var(--ink);font-family:var(--font-main);font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;padding:.28rem .65rem;cursor:pointer;white-space:nowrap;flex-shrink:0;" title="View formula weights, data sources and methodology assumptions">
-        Methodology ↗
-      </button>
-
       <nav class="nav-tabs">
         <button class="nav-tab active" data-tab="tab-home"        id="navHomeBtn">Overview</button>
         <button class="nav-tab"        data-tab="tab-ranking"     id="navRankingBtn">Priority Leaderboard</button>
@@ -51,6 +43,16 @@
         <span class="ab-disc" aria-hidden="true" style="width:24px;height:24px;font-size:.85rem;">→</span>
         Explore Data
       </button>
+
+      <!-- Synthetic data badge + methodology trigger (far right, after CTA) -->
+      <div style="display:flex;align-items:center;gap:.35rem;flex-shrink:0;border-left:1px solid var(--border-soft);padding-left:.6rem;margin-left:.1rem;">
+        <span id="syntheticBadge" style="display:inline-flex;align-items:center;gap:.25rem;background:#FDF3DC;border:1px solid #C08000;color:#7A5000;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:.22rem .5rem;white-space:nowrap;cursor:default;" title="All village data in this platform is a synthetic Phase 1 dataset — not sourced from live government databases.">
+          ⚠ Synthetic
+        </span>
+        <button id="methodologyBtn" style="background:transparent;border:1px solid var(--border);color:var(--ink);font-family:var(--font-main);font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:.22rem .5rem;cursor:pointer;white-space:nowrap;" title="View formula weights, data sources and methodology assumptions">
+          Methodology ↗
+        </button>
+      </div>
     </div>
   </header>
 
