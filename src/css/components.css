@@ -368,3 +368,180 @@
 
 /* ── Focus ──────────────────────────────────────────────── */
 :focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; border-radius: 0; }
+
+
+/* ══════════════════════════════════════════════════════════
+   Officer Workflow — Submit Village (tab-officer)
+══════════════════════════════════════════════════════════ */
+
+/* Step indicator */
+.owf-step-indicator {
+  transition: background .2s, color .2s;
+  color: var(--text-2);
+}
+.owf-step-active {
+  background: #fff !important;
+  color: var(--ink) !important;
+  border-bottom: 3px solid var(--coral) !important;
+}
+.owf-step-done {
+  background: #F0F8F4 !important;
+  color: var(--accent-emerald) !important;
+}
+.owf-step-done::after { content: ' ✓'; font-size:.7rem; }
+
+/* Form body */
+.owf-step-body { padding: 0 0 2rem; }
+.owf-step-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: .03em;
+  color: var(--ink);
+  margin-bottom: .4rem;
+}
+.owf-step-desc {
+  font-size: .84rem;
+  color: var(--text-2);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+.owf-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+.owf-field { display: flex; flex-direction: column; gap: .3rem; }
+.owf-field--full { grid-column: 1 / -1; }
+.owf-label {
+  font-size: .72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-2);
+}
+.owf-input {
+  border: 2px solid var(--border-soft);
+  background: #fff;
+  padding: .55rem .7rem;
+  font-family: var(--font-main);
+  font-size: .88rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color .15s;
+  border-radius: 0;
+  width: 100%;
+}
+.owf-input:focus { border-color: var(--ink); }
+.owf-hint {
+  font-size: .68rem;
+  color: var(--text-3);
+  line-height: 1.4;
+  margin-top: .1rem;
+}
+
+/* Nav row */
+.owf-nav-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-soft);
+  margin-top: .5rem;
+}
+.owf-btn {
+  padding: .6rem 1.4rem;
+  font-family: var(--font-main);
+  font-size: .82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  border: 2px solid var(--border);
+  cursor: pointer;
+  transition: background .15s, color .15s;
+  border-radius: 0;
+}
+.owf-btn--primary  { background: var(--ink); color: #fff; border-color: var(--ink); }
+.owf-btn--primary:hover  { background: var(--coral); border-color: var(--coral); }
+.owf-btn--secondary { background: transparent; color: var(--ink); }
+.owf-btn--secondary:hover { background: var(--bg-card2); }
+.owf-btn--print { background: #2A6B50; color: #fff; border-color: #2A6B50; }
+.owf-btn--print:hover { background: #1f5240; }
+.owf-btn--ghost { background: transparent; color: var(--text-2); border-color: var(--border-soft); font-weight: 600; }
+.owf-btn--ghost:hover { color: var(--ink); border-color: var(--border); }
+
+/* Yes/No toggle cards */
+.owf-toggle-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 2px solid var(--border-soft);
+  gap: 1rem;
+  flex-wrap: wrap;
+  transition: border-color .2s;
+}
+.owf-toggle-card:hover { border-color: var(--border); }
+.owf-toggle-content { display: flex; align-items: center; gap: 1rem; flex: 1; }
+.owf-toggle-icon { font-size: 1.5rem; flex-shrink: 0; }
+.owf-toggle-title { font-weight: 700; font-size: .9rem; color: var(--ink); }
+.owf-toggle-desc  { font-size: .78rem; color: var(--text-2); margin-top: .2rem; line-height: 1.4; }
+.owf-toggle-btns  { display: flex; gap: .5rem; flex-shrink: 0; }
+.owf-yn {
+  padding: .4rem .9rem;
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  border: 2px solid var(--border-soft);
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  border-radius: 0;
+  transition: all .15s;
+}
+.owf-yn--yes { background: #E6F4EF; border-color: #2A6B50; color: #2A6B50; }
+.owf-yn--no  { background: #FFF3F0; border-color: var(--coral); color: var(--coral); }
+
+/* Result action row */
+.owf-result-actions {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-top: 1.75rem;
+}
+
+/* ── Print styles ───────────────────────────────────────── */
+.owf-print-header { display: none; }
+.owf-print-footer { display: none; }
+
+@media print {
+  /* Hide everything except the print area */
+  body > *:not(#tab-officer),
+  .app-header,
+  .nav-tabs,
+  .atrium-hero,
+  #tab-officer > div:not(:last-child) { display: none !important; }
+
+  #tab-officer { display: block !important; }
+
+  .owf-screen-only { display: none !important; }
+  .owf-print-header { display: block; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #000; }
+  .owf-print-footer {
+    display: block;
+    margin-top: 2rem;
+    padding-top: .75rem;
+    border-top: 1px solid #ccc;
+    font-size: .7rem;
+    color: #666;
+    text-align: center;
+  }
+  .owf-step-body { padding: 0; }
+  @page { margin: 1.5cm; }
+}
+
+@media (max-width: 640px) {
+  .owf-form-grid { grid-template-columns: 1fr; }
+  .owf-field--full { grid-column: 1; }
+}
