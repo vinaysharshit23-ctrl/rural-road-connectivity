@@ -13,6 +13,7 @@ import { renderActionPlanView } from './components/actionPlan.js';
 import { initMapViewer, setMapDestinationMode, setSelectedVillageOnMap } from './components/mapViewer.js';
 import { setupBudgetSimulator, setupCustomVillageCalculator } from './components/simulator.js';
 import { openVillageModal, setupModalControls } from './components/modal.js';
+import { setupOfficerWorkflow } from './components/officerWorkflow.js';
 
 let activeVillages = enrichVillagesData(INITIAL_VILLAGES);
 let currentMapDestMode = 'ALL';
@@ -43,6 +44,10 @@ function initApp() {
 
   setupModalControls();
   setupMethodologyModal();
+  setupOfficerWorkflow((newVillage) => {
+    activeVillages.unshift(newVillage);
+    updateAllComponents();
+  });
   initBentoAnimation();
 }
 

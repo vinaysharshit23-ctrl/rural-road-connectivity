@@ -36,6 +36,7 @@
         <button class="nav-tab"        data-tab="tab-map"         id="navMapBtn">Village Map</button>
         <button class="nav-tab"        data-tab="tab-actions"     id="navActionsBtn">Recommended Actions</button>
         <button class="nav-tab"        data-tab="tab-simulator"   id="navSimBtn">Budget Simulator</button>
+        <button class="nav-tab"        data-tab="tab-officer"     id="navOfficerBtn" style="background:var(--coral);color:#fff;font-weight:800;">Submit Village</button>
       </nav>
 
       <!-- Black pill CTA -->
@@ -447,6 +448,47 @@
         </div>
 
       </div>
+    </section>
+
+    <!-- Tab 6: Officer Workflow — Submit Your Village -->
+    <section id="tab-officer" class="tab-view">
+      <!-- Header -->
+      <div style="background:var(--ink);color:#fff;padding:1.5rem 2rem;margin-bottom:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+        <div>
+          <div style="font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--coral);margin-bottom:.35rem;">Gram Panchayat Officer Portal</div>
+          <h2 style="font-family:var(--font-display);font-size:2rem;letter-spacing:.04em;line-height:1.1;">SUBMIT YOUR VILLAGE<br>FOR ROAD CONNECTIVITY</h2>
+          <p style="font-size:.82rem;color:#D4D0C8;margin-top:.6rem;max-width:500px;line-height:1.6;">Fill in 4 simple steps. The platform will instantly score your village, calculate the economic return on investment, and generate a printable proposal you can submit to RDPR or Zilla Panchayat.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;text-align:right;font-size:.75rem;color:#9A9690;">
+          <div>✓ No account required</div>
+          <div>✓ No data uploaded to any server</div>
+          <div>✓ Printable PDF output</div>
+          <div>✓ Scores based on PMGSY norms</div>
+        </div>
+      </div>
+
+      <!-- Step indicator -->
+      <div style="display:flex;gap:0;background:var(--border);margin-bottom:2rem;border:2px solid var(--border);">
+        <div class="owf-step-indicator owf-step-active" id="owf-step-1" style="flex:1;padding:.75rem;text-align:center;background:#fff;border-right:2px solid var(--border);">
+          <div style="font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;">Step 1</div>
+          <div style="font-size:.78rem;font-weight:700;margin-top:.15rem;">Village Details</div>
+        </div>
+        <div class="owf-step-indicator" id="owf-step-2" style="flex:1;padding:.75rem;text-align:center;background:#EFEFEB;border-right:2px solid var(--border);">
+          <div style="font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;">Step 2</div>
+          <div style="font-size:.78rem;font-weight:700;margin-top:.15rem;">Road Problem</div>
+        </div>
+        <div class="owf-step-indicator" id="owf-step-3" style="flex:1;padding:.75rem;text-align:center;background:#EFEFEB;border-right:2px solid var(--border);">
+          <div style="font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;">Step 3</div>
+          <div style="font-size:.78rem;font-weight:700;margin-top:.15rem;">Access Gaps</div>
+        </div>
+        <div class="owf-step-indicator" id="owf-step-4" style="flex:1;padding:.75rem;text-align:center;background:#EFEFEB;">
+          <div style="font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;">Step 4</div>
+          <div style="font-size:.78rem;font-weight:700;margin-top:.15rem;">Your Score & Report</div>
+        </div>
+      </div>
+
+      <!-- Workflow container (populated by JS) -->
+      <div id="officerWorkflowContainer" style="max-width:720px;margin:0 auto;"></div>
     </section>
 
   </main>
