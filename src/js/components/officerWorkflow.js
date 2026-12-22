@@ -33,10 +33,12 @@ const AVG_CROP_PRICES = {
 let currentStep = 1;
 let formData = {};
 let resultVillage = null;
+let _onVillageAdded = null;
 
 export function setupOfficerWorkflow(onVillageAdded) {
+  _onVillageAdded = onVillageAdded;
   renderStep(1);
-  bindStepNavigation(onVillageAdded);
+  bindStepNavigation();
 }
 
 /* ── Step renderer ───────────────────────────────────────── */
@@ -52,7 +54,7 @@ function renderStep(step) {
   else if (step === 3) container.innerHTML = renderStep3();
   else if (step === 4) container.innerHTML = renderStep4();
 
-  bindStepNavigation(onVillageAdded);
+  bindStepNavigation();
 
   // Auto-fill crop price when crop changes
   const cropSelect = document.getElementById('owf-crop');
@@ -368,7 +370,7 @@ function renderStep4() {
 }
 
 /* ── Step navigation & validation ────────────────────────── */
-function bindStepNavigation(onVillageAdded) {
+function bindStepNavigation() {
   // Isolation slider live update
   const isoSlider = document.getElementById('owf-isolation');
   const isoDisplay = document.getElementById('owf-isolation-display');
@@ -449,7 +451,7 @@ function bindStepNavigation(onVillageAdded) {
         showError('owf-submit-3', 'Please answer all three questions above.');
         return;
       }
-      computeAndShowResults(onVillageAdded);
+      computeAndShowResults();
     });
   }
 
@@ -457,7 +459,7 @@ function bindStepNavigation(onVillageAdded) {
   const addBtn = document.getElementById('owf-add-to-db');
   if (addBtn && resultVillage) {
     addBtn.addEventListener('click', () => {
-      if (onVillageAdded) onVillageAdded(resultVillage);
+      if (_onVillageAdded) _onVillageAdded(resultVillage);
       addBtn.textContent = '✓ Added to Leaderboard';
       addBtn.disabled = true;
       addBtn.style.background = '#2A6B50';
@@ -476,7 +478,7 @@ function bindStepNavigation(onVillageAdded) {
 }
 
 /* ── Compute scores and render results ───────────────────── */
-function computeAndShowResults(onVillageAdded) {
+function computeAndShowResults() {
   const costPerKm = formData.terrain === 'Hilly / Mountainous' ? 25 : formData.terrain === 'Riverine / Floodplain' ? 28 : 20;
   const estCostLakhs = parseFloat((formData.roadLength * costPerKm).toFixed(1));
   const isolationDays = Math.round(formData.isolationMonths * 30);
@@ -534,7 +536,6 @@ function computeAndShowResults(onVillageAdded) {
 
   resultVillage.metrics = calculateVillageMetrics(resultVillage);
   renderStep(4);
-  bindStepNavigation(onVillageAdded);
 }
 
 /* ── Helpers ─────────────────────────────────────────────── */
