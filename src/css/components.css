@@ -517,14 +517,14 @@
 .owf-print-footer { display: none; }
 
 @media print {
-  /* Hide everything except the print area */
-  body > *:not(#tab-officer),
+  /* Hide everything except the officer results area */
+  body > *:not(main),
   .app-header,
-  .nav-tabs,
   .atrium-hero,
-  #tab-officer > div:not(:last-child) { display: none !important; }
+  main > *:not(#tab-officer) { display: none !important; }
 
   #tab-officer { display: block !important; }
+  #tab-officer > div:not(#officerWorkflowContainer) { display: none !important; }
 
   .owf-screen-only { display: none !important; }
   .owf-print-header { display: block; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid #000; }
