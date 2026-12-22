@@ -14,6 +14,7 @@ import { initMapViewer, setMapDestinationMode, setSelectedVillageOnMap } from '.
 import { setupBudgetSimulator, setupCustomVillageCalculator } from './components/simulator.js';
 import { openVillageModal, setupModalControls } from './components/modal.js';
 import { setupOfficerWorkflow } from './components/officerWorkflow.js';
+import { setupReviewTab, setupStatusLookup } from './components/reviewQueue.js';
 
 let activeVillages = enrichVillagesData(INITIAL_VILLAGES);
 let currentMapDestMode = 'ALL';
@@ -48,6 +49,8 @@ function initApp() {
     activeVillages.unshift(newVillage);
     updateAllComponents();
   });
+  setupReviewTab();
+  setupStatusLookup();
   initBentoAnimation();
 }
 
@@ -292,6 +295,14 @@ function setupNavigationTabs() {
 
     const targetView = document.getElementById(targetViewId);
     if (targetView) targetView.classList.add('active');
+
+    if (targetViewId === 'tab-review') {
+      setupReviewTab();
+    }
+
+    if (targetViewId === 'tab-officer') {
+      setupStatusLookup();
+    }
 
     if (targetViewId === 'tab-map') {
       // Delay must be long enough for display:block to paint before Leaflet
