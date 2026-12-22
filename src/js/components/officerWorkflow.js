@@ -11,6 +11,7 @@
  */
 
 import { calculateVillageMetrics } from '../engine/indexCalculator.js';
+import { saveSubmission, renderStatusBadge } from './reviewQueue.js';
 
 const CROP_OPTIONS = [
   'Paddy (Rice)', 'Red Gram (Tur Dal)', 'Cotton', 'Sugarcane',
@@ -34,6 +35,7 @@ let currentStep = 1;
 let formData = {};
 let resultVillage = null;
 let _onVillageAdded = null;
+let _submissionCode = null;
 
 export function setupOfficerWorkflow(onVillageAdded) {
   _onVillageAdded = onVillageAdded;
@@ -354,6 +356,11 @@ function renderStep4() {
         <strong>Recommended Action:</strong> ${tierAdvice}
       </div>
 
+      <!-- Submission status badge (populated from review queue) -->
+      <div id="owf-submission-status">
+        ${_submissionCode ? renderStatusBadge(_submissionCode) : ''}
+      </div>
+
       <!-- Action buttons (screen only) -->
       <div class="owf-result-actions owf-screen-only">
         <button class="owf-btn owf-btn--print" onclick="window.print()">🖨️ Download / Print Report</button>
@@ -535,6 +542,8 @@ function computeAndShowResults() {
   };
 
   resultVillage.metrics = calculateVillageMetrics(resultVillage);
+  // Save to district review queue and store the submission code
+  _submissionCode = saveSubmission(resultVillage);
   renderStep(4);
 }
 

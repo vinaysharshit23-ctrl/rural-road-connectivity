@@ -37,6 +37,7 @@
         <button class="nav-tab"        data-tab="tab-actions"     id="navActionsBtn">Recommended Actions</button>
         <button class="nav-tab"        data-tab="tab-simulator"   id="navSimBtn">Budget Simulator</button>
         <button class="nav-tab"        data-tab="tab-officer"     id="navOfficerBtn" style="background:var(--coral);color:#fff;font-weight:800;">Submit Village</button>
+        <button class="nav-tab"        data-tab="tab-review"      id="navReviewBtn" style="background:var(--ink);color:#fff;font-weight:800;">District Review</button>
       </nav>
 
       <!-- Black pill CTA -->
@@ -489,7 +490,24 @@
 
       <!-- Workflow container (populated by JS) -->
       <div id="officerWorkflowContainer" style="max-width:720px;margin:0 auto;"></div>
+
+      <!-- Status lookup (for returning officers checking their submission) -->
+      <div style="max-width:720px;margin:2.5rem auto 0;padding-top:2rem;border-top:2px solid var(--border);">
+        <div style="font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--text-2);margin-bottom:.75rem;">Check Submission Status</div>
+        <p style="font-size:.8rem;color:var(--text-2);margin-bottom:.85rem;line-height:1.5;">Already submitted? Enter your submission code to check if it has been reviewed by the district office.</p>
+        <div style="display:flex;gap:.5rem;">
+          <input id="owf-status-lookup-input" type="text" placeholder="e.g. KA-BLY-GUDK-04291"
+            style="flex:1;padding:.6rem .85rem;border:2px solid var(--border);font-family:var(--font-mono);font-size:.85rem;text-transform:uppercase;background:#fff;outline:none;" />
+          <button id="owf-status-lookup-btn" class="owf-btn owf-btn--primary" style="white-space:nowrap;">Check Status</button>
+        </div>
+        <div id="owf-status-lookup-result" style="margin-top:.75rem;"></div>
+      </div>
     </section>
+
+  <!-- Tab 7: District Review — Approver Dashboard -->
+  <section id="tab-review" class="tab-view" style="display:none;">
+    <div id="reviewTabContainer"></div>
+  </section>
 
   </main>
 

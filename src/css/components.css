@@ -545,3 +545,143 @@
   .owf-form-grid { grid-template-columns: 1fr; }
   .owf-field--full { grid-column: 1; }
 }
+
+/* ══════════════════════════════════════════════════════════
+   District Review Queue (tab-review)
+══════════════════════════════════════════════════════════ */
+
+.rev-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--border);
+  margin: 0 2rem 1px;
+}
+
+.rev-card {
+  display: flex;
+  background: #fff;
+  transition: opacity .3s;
+}
+
+.rev-card-stripe {
+  width: 5px;
+  flex-shrink: 0;
+}
+
+.rev-card-body {
+  flex: 1;
+  padding: .9rem 1.1rem;
+}
+
+.rev-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: .75rem;
+  flex-wrap: wrap;
+  margin-bottom: .6rem;
+}
+
+.rev-card-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  letter-spacing: .03em;
+  color: var(--ink);
+}
+
+.rev-card-loc {
+  font-size: .75rem;
+  color: var(--text-2);
+  margin-top: .15rem;
+}
+
+.rev-metrics-row {
+  display: flex;
+  gap: 2px;
+  background: var(--border);
+  margin: .5rem 0;
+  flex-wrap: wrap;
+}
+
+.rev-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #F5F2EC;
+  padding: .4rem .6rem;
+  min-width: 72px;
+  flex: 1;
+}
+
+.rev-metric-val {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.rev-metric-label {
+  font-size: .58rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text-2);
+  margin-top: .2rem;
+  text-align: center;
+}
+
+/* Status badges */
+.rev-badge {
+  font-size: .65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  padding: .2rem .55rem;
+  white-space: nowrap;
+}
+.rev-badge--pending      { background: #FFFBF0; color: #C08000; border: 1px solid #C08000; }
+.rev-badge--approved     { background: #F0F8F4; color: #2A6B50; border: 1px solid #2A6B50; }
+.rev-badge--rejected     { background: #FFF3F0; color: #E8533A; border: 1px solid #E8533A; }
+.rev-badge--clarify      { background: #F0F4FF; color: #4A6FBF; border: 1px solid #4A6FBF; }
+
+/* Review action area */
+.rev-actions-row {
+  margin-top: .75rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.rev-note-input {
+  width: 100%;
+  padding: .5rem .75rem;
+  border: 1px solid var(--border);
+  font-size: .8rem;
+  background: #F5F2EC;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.rev-note-input:focus { border-color: var(--ink); }
+
+.rev-action-btn {
+  padding: .4rem .9rem;
+  font-size: .75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  border: 2px solid;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.rev-action-btn--approve { background: #F0F8F4; color: #2A6B50; border-color: #2A6B50; }
+.rev-action-btn--approve:hover { background: #2A6B50; color: #fff; }
+.rev-action-btn--clarify { background: #F0F4FF; color: #4A6FBF; border-color: #4A6FBF; }
+.rev-action-btn--clarify:hover { background: #4A6FBF; color: #fff; }
+.rev-action-btn--reject  { background: #FFF3F0; color: #E8533A; border-color: #E8533A; }
+.rev-action-btn--reject:hover  { background: #E8533A; color: #fff; }
+
+@media (max-width: 640px) {
+  .rev-card-list { margin: 0 .75rem; }
+  .rev-metrics-row { flex-wrap: wrap; }
+}
